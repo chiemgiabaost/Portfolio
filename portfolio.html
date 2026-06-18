@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracy Duong - Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3efe6;
+    --paper-2:#eae5d8;
+    --ink:#1a1714;
+    --ink-soft:#544e44;
+    --accent:#8a2e2a;
+    --line:#cfc8b8;
+    --max:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Hanken Grotesk',sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* subtle grain/paper texture */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.04;
+    background-image:radial-gradient(var(--ink) 0.5px,transparent 0.5px);
+    background-size:4px 4px;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .mono{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 32px;
+    background:linear-gradient(var(--paper),rgba(243,239,230,0));
+    mix-blend-mode:normal;
+  }
+  nav .brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;letter-spacing:.02em}
+  nav .links{display:flex;gap:26px}
+  nav .links a{position:relative;color:var(--ink-soft);transition:color .25s}
+  nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--accent);transition:width .3s}
+  nav .links a:hover{color:var(--ink)}
+  nav .links a:hover::after{width:100%}
+  @media(max-width:680px){nav .links{display:none}}
+
+  /* HERO */
+  header{
+    min-height:88vh;display:flex;flex-direction:column;justify-content:center;
+    position:relative;padding:110px 0 56px;
+  }
+  .hero-tag{color:var(--accent);margin-bottom:26px;opacity:0}
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02;letter-spacing:-.015em;
+    margin-bottom:28px;
+  }
+  .hero h1 .ital{font-style:italic;color:var(--accent)}
+  .hero p.lede{
+    max-width:560px;font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--ink-soft);
+    line-height:1.5;
+  }
+  .hero .meta{
+    display:flex;flex-wrap:wrap;gap:30px;margin-top:34px;
+    padding-top:22px;border-top:1px solid var(--line);
+  }
+  .hero .meta div span{display:block;color:var(--accent);margin-bottom:5px}
+  .hero .meta div strong{font-family:'Fraunces',serif;font-weight:500;font-size:1.05rem}
+  .scroll-cue{position:absolute;bottom:36px;left:32px;color:var(--ink-soft);animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+
+  /* SECTION SHELL */
+  section{padding:60px 0;position:relative;z-index:2}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:36px}
+  .sec-head .num{color:var(--accent)}
+  .sec-head h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.01em}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:60px}
+  .about-grid p{margin-bottom:20px;color:var(--ink-soft)}
+  .about-grid p strong{color:var(--ink);font-weight:600}
+  .about-side .card{border:1px solid var(--line);padding:24px;margin-bottom:18px;background:var(--paper-2)}
+  .about-side .card span{color:var(--accent);display:block;margin-bottom:10px}
+  .about-side .card ul{list-style:none}
+  .about-side .card li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;font-size:.92rem}
+  .about-side .card li:last-child{border:none}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* PROJECTS */
+  .proj{
+    display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:start;
+    padding:24px 0;border-top:1px solid var(--line);
+    transition:padding-left .35s;
+  }
+  .proj:last-child{border-bottom:1px solid var(--line)}
+  .proj:hover{padding-left:14px}
+  .proj .pn{font-family:'Fraunces',serif;font-style:italic;color:var(--accent);font-size:1.3rem}
+  .proj .pbody h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.5rem;margin-bottom:10px;transition:color .3s}
+  .proj:hover .pbody h3{color:var(--accent)}
+  .proj .pbody p{color:var(--ink-soft);max-width:560px;margin-bottom:14px}
+  .proj .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .proj .tags span{border:1px solid var(--line);padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--ink-soft)}
+  .proj .parrow{font-size:1.4rem;color:var(--line);transition:color .3s,transform .3s}
+  .proj:hover .parrow{color:var(--accent);transform:translate(4px,-4px)}
+  @media(max-width:680px){.proj{grid-template-columns:1fr}.proj .parrow{display:none}}
+
+  /* EXPERIENCE */
+  .xp{display:grid;grid-template-columns:170px 1fr;gap:30px;padding:20px 0;border-top:1px solid var(--line)}
+  .xp:last-child{border-bottom:1px solid var(--line)}
+  .xp .when{color:var(--accent);padding-top:4px}
+  .xp .what h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.25rem;margin-bottom:4px}
+  .xp .what .role{color:var(--ink-soft);margin-bottom:12px;font-size:.95rem}
+  .xp .what ul{list-style:none;color:var(--ink-soft)}
+  .xp .what li{padding-left:18px;position:relative;margin-bottom:6px}
+  .xp .what li::before{content:"-";position:absolute;left:0;color:var(--accent)}
+  @media(max-width:680px){.xp{grid-template-columns:1fr;gap:10px}}
+
+  /* SKILLS */
+  .skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .skill-cols .col span{color:var(--accent);display:block;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .skill-cols .col p{color:var(--ink-soft);line-height:2}
+  @media(max-width:680px){.skill-cols{grid-template-columns:1fr;gap:24px}}
+
+  /* CONTACT */
+  .contact{text-align:center;padding:80px 0}
+  .contact .mono{color:var(--accent)}
+  .contact h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(2.2rem,6vw,4rem);margin:20px 0 36px;letter-spacing:-.01em}
+  .contact a.mail{
+    display:inline-block;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.4rem,4vw,2.2rem);
+    color:var(--accent);border-bottom:2px solid transparent;transition:border-color .3s;
+  }
+  .contact a.mail:hover{border-color:var(--accent)}
+  .contact .social{display:flex;gap:28px;justify-content:center;margin-top:44px}
+  .contact .social a{color:var(--ink-soft);transition:color .25s}
+  .contact .social a:hover{color:var(--ink)}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--ink-soft);flex-wrap:wrap;gap:12px}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .hero-tag.in{opacity:1;transition:opacity 1s ease .1s}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">TD.</a>
+  <div class="links mono">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <!-- HERO -->
+  <header>
+    <p class="hero-tag mono">Corporate Finance · Banking · FP&amp;A</p>
+    <h1>Tracy Duong -<br>an aspiring <span class="ital">corporate finance</span><br>&amp; banking analyst.</h1>
+    <p class="lede">Recent Financial &amp; Business Economics graduate from York University, eager to begin a career in corporate finance and banking - turning financial data into clear, decision-ready insights.</p>
+    <div class="meta mono">
+      <div><span>Education</span><strong>York University · Economics</strong></div>
+      <div><span>Focus</span><strong>Corporate Finance &amp; FP&amp;A</strong></div>
+      <div><span>Toolkit</span><strong>Excel · SQL · Tableau</strong></div>
+      <div><span>Location</span><strong>Toronto, ON</strong></div>
+    </div>
+    <div class="scroll-cue mono">Scroll ↓</div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head reveal">
+      <span class="num mono">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a recent <strong>Financial &amp; Business Economics</strong> graduate from York University, looking to begin my career in <strong>corporate finance and banking</strong>.</p>
+        <p>Through internships across <strong>FP&amp;A and banking</strong> - at DragonBerry Produce, Sacombank, and Shinhan Finance - I've analyzed sales and cost data, built Excel dashboards and forecasting models, and supported planning, reporting, and credit decisions.</p>
+        <p>I enjoy turning financial statements and raw data into <strong>clear, decision-ready insights</strong>. To keep sharpening my fundamentals, I build hands-on projects like the full 3-statement model and DCF valuation below - and I'm excited to bring that curiosity to an entry-level finance team.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / PROJECTS -->
+  <section id="work">
+    <div class="sec-head reveal">
+      <span class="num mono">02</span>
+      <h2>Selected Work</h2>
+    </div>
+
+    <a class="proj reveal" href="TracyDuong_3Statement_DCF_Model.xlsx" download>
+      <div class="pn">i.</div>
+      <div class="pbody">
+        <h3>3-Statement Model &amp; DCF Valuation</h3>
+        <p>A fully-integrated, driver-based financial model linking the Income Statement, Balance Sheet, and Cash Flow off a single assumptions tab, with an unlevered DCF and a WACC × terminal-growth sensitivity table. Every output is a live formula - change a driver and the implied share price recalculates. The balance sheet ties to zero in all five forecast years.</p>
+        <div class="tags">
+          <span>Excel</span><span>3-Statement Model</span><span>DCF</span><span>Valuation</span><span>Sensitivity Analysis</span>
+        </div>
+      </div>
+      <div class="parrow">↗</div>
+    </a>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head reveal">
+      <span class="num mono">03</span>
+      <h2>Experience</h2>
+    </div>
+
+    <div class="xp reveal">
+      <div class="when mono">Jan - May 2026</div>
+      <div class="what">
+        <h3>Shinhan Finance</h3>
+        <div class="role">Sales Executive</div>
+        <ul>
+          <li>Advised 2-3 clients per week through the full loan process - assessing financial needs and repayment capacity to recommend suitable loan products.</li>
+          <li>Reviewed, verified, and submitted loan documentation for credit approval, and partnered with internal departments to process and disburse loans.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp reveal">
+      <div class="when mono">May - Aug 2025</div>
+      <div class="what">
+        <h3>DragonBerry Produce</h3>
+        <div class="role">FP&amp;A Intern</div>
+        <ul>
+          <li>Analyzed monthly sales and cost data across 10+ exotic-fruit SKUs to surface 3-5 demand trends informing margin forecasting and management decisions.</li>
+          <li>Built and maintained Excel dashboards (PivotTables, PivotCharts) tracking sales and cash-flow KPIs, and consolidated weekly reporting for leadership.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp reveal">
+      <div class="when mono">Jun - Aug 2024</div>
+      <div class="what">
+        <h3>Sacombank Group</h3>
+        <div class="role">Finance Intern, Planning Dept.</div>
+        <ul>
+          <li>Supported planning and performance reporting for Personal &amp; Commercial Banking units by analyzing operational and financial trends.</li>
+          <li>Built forecasting models and scenario analyses to support budgeting and strategic planning, aligned with internal compliance guidelines.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp reveal">
+      <div class="when mono">Jan 2023 - Apr 2024</div>
+      <div class="what">
+        <h3>YesFeed Canada</h3>
+        <div class="role">Bookkeeping Assistant</div>
+        <ul>
+          <li>Prepared monthly and quarterly statements with Budget vs. Actual variance insights, keeping reconciliations audit-ready.</li>
+          <li>Maintained accurate payroll and transaction records and reviewed historical transactions to identify cost-saving opportunities.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head reveal">
+      <span class="num mono">04</span>
+      <h2>Capabilities</h2>
+    </div>
+    <div class="skill-cols">
+      <div class="col reveal mono">
+        <span>Financial Analysis</span>
+        <p>3-Statement Modeling<br>DCF &amp; Valuation<br>Forecasting &amp; Budgeting<br>Variance (Budget vs. Actual)<br>Scenario &amp; Sensitivity Analysis</p>
+      </div>
+      <div class="col reveal mono">
+        <span>Tools</span>
+        <p>Excel (PivotTables, PivotCharts, Forecasting)<br>SQL<br>Tableau<br>SAP<br>PowerPoint / Word</p>
+      </div>
+      <div class="col reveal mono">
+        <span>Finance &amp; Banking</span>
+        <p>Corporate Finance<br>Credit &amp; Lending Analysis<br>Financial Statement Analysis<br>Management Reporting<br>Languages: EN · VI · FR</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="mono reveal">05 - Get in touch</p>
+    <h2 class="reveal">Open to entry-level roles -<br>let's connect.</h2>
+    <a class="mail reveal" href="mailto:tracyduong3107@gmail.com">tracyduong3107@gmail.com</a>
+    <div class="social mono reveal">
+      <a href="#">LinkedIn</a>
+      <a href="#">Résumé ↗</a>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>© 2026 Tracy Duong</span>
+  </footer>
+
+</div>
+
+<script>
+  // staggered hero load
+  window.addEventListener('load',()=>{
+    document.querySelector('.hero-tag').classList.add('in');
+  });
+  // scroll reveals
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'), (i%4)*70);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
